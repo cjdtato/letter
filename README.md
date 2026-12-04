@@ -38,5 +38,5 @@ since Netlify does not run it.
 
 ## 3. Make it yours
 - Letter, names and captions: edit the `C = {...}` block near the bottom of `public/index.html`. The letter there is a draft, so rewrite it in your own words.
-- Song: drop `music.mp3` into `public/`. If the file is missing the music button simply stays hidden.
+- Song: drop `music.mp3` into `public/`. The ♪ button appears after the envelope opens; if the file fails to load it hides itself.
 - The page is set to `noindex`, so search engines won't list it. Share the link only with her.

@@ -209,10 +209,16 @@ for (let i = 0; i < 16; i++) {
 
 /* intro + music */
 const song = $('song'), mus = $('music');
-let hasSong = false;
+/* set the source right away (no HEAD pre-check, which could fail and hide the button) */
+let hasSong = true;
+song.src = C.song;
+song.addEventListener('error', () => { hasSong = false; mus.style.display = 'none'; });
+song.addEventListener('play', () => { mus.textContent = '❚❚'; });
+song.addEventListener('pause', () => { mus.textContent = '♪'; });
 $('env').addEventListener('click', () => {
   $('env').classList.add('open');
-  if (hasSong) song.play().then(() => { mus.textContent = '❚❚'; fadeIn(); }).catch(() => {});
+  song.volume = 0;
+  song.play().then(() => fadeIn()).catch(() => { song.volume = 0.55; });
   setTimeout(() => {
     $('intro').classList.add('gone');
     document.body.classList.remove('locked');
@@ -227,8 +233,8 @@ function fadeIn(to = 0.55, ms = 3500) {
   requestAnimationFrame(step);
 }
 mus.addEventListener('click', () => {
-  if (song.paused) { song.play().catch(() => {}); mus.textContent = '❚❚'; fadeIn(0.55, 1200); }
-  else { song.pause(); mus.textContent = '♪'; }
+  if (song.paused) { song.play().then(() => fadeIn(0.55, 1200)).catch(() => {}); }
+  else { song.pause(); }
 });
 
 /* back to top */
@@ -273,7 +279,6 @@ async function loadManifest() {
   } catch (e) { return null; }
 }
 let manifest = null;
-exists(C.song).then(ok => { hasSong = ok; if (ok) song.src = C.song; });
 
 /* ---------- collage ---------- */
 let photos = [], placeholder = false;
