@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Mommy Barbie ♥</title>
+<meta name="theme-color" content="#5b1f2f">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="For Mommy Barbie ♥">
+<meta property="og:description" content="I made you something.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf3ea;--paper:#fffaf4;--rose:#b84a62;--deep:#5b1f2f;--gold:#c59a5b;--ink:#3d2229;--muted:#7d5f66}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;font-weight:300;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
+body.locked{overflow:hidden;height:100svh}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.hand{font-family:'Caveat','Segoe Script',cursive}
+
+/* ENVELOPE */
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#7a2a3f,var(--deep));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity 1.4s ease,visibility 1.4s;color:#f6dfe4;text-align:center;padding:1.5rem}
+#intro.gone{opacity:0;visibility:hidden}
+.env{position:relative;width:min(78vw,320px);aspect-ratio:1.5;cursor:pointer;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4));animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.env .back{position:absolute;inset:0;background:#efd9c4;border-radius:6px}
+.env .card{position:absolute;left:8%;right:8%;top:10%;bottom:10%;background:var(--paper);border-radius:4px;display:flex;align-items:center;justify-content:center;transition:transform 1s .5s ease;font-size:1.7rem;color:var(--rose)}
+.env .front{position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,transparent 50%,#e6cdb5 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 50%,#e6cdb5 50%) right/50% 100% no-repeat}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:#dcbfa4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease}
+.env .seal{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9647c,#8e2a40);color:#fff;display:flex;align-items:center;justify-content:center;z-index:3;transition:opacity .4s;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.env.open .flap{transform:rotateX(180deg)}
+.env.open .seal{opacity:0}
+.env.open .card{transform:translateY(-55%)}
+#intro .for{font-size:2rem;font-style:italic;line-height:1.2}
+#intro small{letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;opacity:.7}
+
+/* PETALS */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.petal{position:absolute;top:-30px;width:12px;height:16px;background:radial-gradient(circle at 30% 30%,#f2a7b8,#d4647f);border-radius:70% 0 70% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative}
+.hero .eyebrow{letter-spacing:.4em;text-transform:uppercase;font-size:.7rem;color:var(--gold)}
+.hero h1{font-weight:400;font-size:clamp(3rem,14vw,6.5rem);line-height:1;margin:1rem 0;color:var(--deep)}
+.hero h1 em{display:block;color:var(--rose);font-size:1.25em}
+.hero .line{width:60px;height:1px;background:var(--gold);margin:1.2rem auto}
+.hero p{font-size:1.5rem;color:var(--muted);font-style:italic;max-width:20ch}
+.hero .down{position:absolute;bottom:1.8rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* COLLAGE */
+.collage-wrap{max-width:980px;margin:0 auto;padding:5rem 1rem 3rem;text-align:center}
+.collage-wrap h2{font-weight:400;font-style:italic;font-size:clamp(2.2rem,9vw,3.6rem);color:var(--deep)}
+.collage-wrap .sub{font-size:1.3rem;font-style:italic;color:var(--muted);margin:.4rem 0 1.4rem}
+.tools{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.6rem}
+.btn{background:none;border:1px solid var(--gold);color:var(--rose);padding:.55rem 1.2rem;font:inherit;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:30px;transition:.25s}
+.btn:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:30vw;grid-auto-flow:dense;gap:6px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:8px}}
+.tile{position:relative;overflow:hidden;cursor:pointer;border-radius:6px;background:linear-gradient(135deg,#f0d6d9,#f7e6d6);box-shadow:0 4px 12px rgba(91,31,47,.15);opacity:0;transform:scale(.92);transition:opacity .8s ease,transform .8s ease,box-shadow .3s,z-index 0s}
+.tile.in{opacity:1;transform:none;transition:opacity .8s ease,transform .35s ease,box-shadow .3s}
+.tile.big{grid-column:span 2;grid-row:span 2}
+.tile.tall{grid-row:span 2}
+.tile.wide{grid-column:span 2}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.tile.tall img{object-position:50% 25%}
+.tile:hover{z-index:3;box-shadow:0 18px 36px rgba(91,31,47,.35);transform:scale(1.04)}
+.tile:hover img{transform:scale(1.12)}
+.tile .heart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--rose);opacity:.5;font-size:1.6rem}
+.tile::after{content:"♥";position:absolute;right:8px;bottom:6px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5);opacity:0;transition:.3s}
+.tile:hover::after{opacity:1}
+.hint{margin-top:1.2rem;font-size:.8rem;color:var(--muted);letter-spacing:.08em}
+
+.years{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.4rem}
+.btn.active{background:var(--rose);color:#fff;border-color:var(--rose)}
+.ycount{font-size:.8rem;color:var(--muted);letter-spacing:.1em;margin-bottom:1rem}
+.fx{position:fixed;z-index:70;pointer-events:none;color:var(--rose);font-size:1.4rem}
+/* LIGHTBOX */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(40,12,20,.94);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:84svh;object-fit:contain;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:opacity .35s}
+#lb .ph{color:#f6dfe4;font-size:1.5rem}
+#lb button{position:absolute;background:none;border:0;color:#f6dfe4;cursor:pointer;font-size:2.4rem;line-height:1;padding:.6rem 1rem;opacity:.85}
+#lb button:hover{opacity:1;color:var(--gold)}
+#lb .x{top:calc(.4rem + env(safe-area-inset-top,0px));right:.4rem}
+#lb .pv{left:.2rem;top:50%;transform:translateY(-50%)}
+#lb .nx{right:.2rem;top:50%;transform:translateY(-50%)}
+#lb .ss{bottom:calc(1rem + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--gold);border-radius:30px;padding:.5rem 1.2rem}
+#lb .ct{position:absolute;top:calc(1.1rem + env(safe-area-inset-top,0px));left:1.2rem;color:#f6dfe4;font-size:.8rem;letter-spacing:.2em;opacity:.8}
+
+/* LETTER */
+.letter{max-width:600px;margin:4rem auto;padding:3.5rem 2rem;background:var(--paper);box-shadow:0 20px 50px rgba(91,31,47,.15);position:relative;width:calc(100% - 2.4rem)}
+.letter::before{content:"";position:absolute;inset:10px;border:1px solid var(--gold);opacity:.5;pointer-events:none}
+.letter h3{font-weight:400;font-style:italic;font-size:2.2rem;color:var(--rose);margin-bottom:1.5rem}
+.letter p{font-size:1.3rem;font-family:'Cormorant Garamond',serif;line-height:1.7;margin-bottom:1.2rem;color:var(--ink)}
+.sign{text-align:right;font-size:2.1rem;color:var(--rose);margin-top:2rem;line-height:1.1}
+
+/* FINALE */
+.finale{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem;background:radial-gradient(circle at 50% 40%,#7a2a3f,var(--deep));color:#f6dfe4}
+.finale h2{font-weight:400;font-size:clamp(2.6rem,12vw,5rem);line-height:1.1}
+.finale h2 em{color:var(--gold)}
+.finale p{font-size:1.4rem;font-style:italic;opacity:.85;margin:1rem 0 2rem}
+.finale .btn{color:var(--gold)}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1.2s ease,transform 1.2s ease}
+.rv.in{opacity:1;transform:none}
+#music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,250,244,.9);color:var(--rose);font-size:1.1rem;cursor:pointer;z-index:20;display:none}
+.btn:focus-visible,#lb button:focus-visible,.env:focus-visible,#music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="locked">
+
+<div id="intro">
+  <small>Something for you</small>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open your gift">
+    <div class="back"></div><div class="card serif">♥</div><div class="front"></div><div class="flap"></div><div class="seal">♥</div>
+  </div>
+  <div class="for serif" id="forName"></div>
+  <small>Tap to open</small>
+</div>
+
+<div id="petals"></div>
+
+<section class="hero">
+  <div class="eyebrow">Happy Birthday</div>
+  <h1 class="serif"><span>my love,</span><em id="heroName"></em></h1>
+  <div class="line"></div>
+  <p class="serif" id="heroSub"></p>
+  <div class="down">Scroll</div>
+</section>
+
+<!-- COLLAGE -->
+<section class="collage-wrap">
+  <h2 class="serif rv" id="cTitle"></h2>
+  <p class="sub serif rv" id="cSub"></p>
+  <div class="tools rv">
+    <button class="btn" id="shuf">Shuffle</button>
+    <button class="btn" id="surp">Surprise me</button>
+    <button class="btn" id="play">Slideshow</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="hint">Tap any photo to open it. Swipe or use the arrow keys inside.</p>
+</section>
+
+<section class="collage-wrap" id="bday" style="display:none">
+  <h2 class="serif rv">Every Birthday</h2>
+  <p class="sub serif rv">From 2018 until today.</p>
+  <div class="tools rv"><button class="btn" id="bplay">Birthday slideshow</button></div>
+  <div class="years" id="years"></div>
+  <div class="ycount" id="ycount"></div>
+  <div class="grid" id="bgrid"></div>
+</section>
+
+<section class="letter rv">
+  <h3 class="serif" id="dear"></h3>
+  <div id="letterBody"></div>
+  <div class="sign hand" id="sign"></div>
+</section>
+
+<section class="finale">
+  <h2 class="serif rv">I love you,<br><em id="endName"></em></h2>
+  <p class="serif rv" id="endSub"></p>
+  <button class="btn rv" onclick="scrollTo({top:0})">Read it again</button>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <div class="ct" id="ct"></div>
+  <button class="x" id="lx" aria-label="Close">×</button>
+  <button class="pv" id="lp" aria-label="Previous">‹</button>
+  <button class="nx" id="ln" aria-label="Next">›</button>
+  <div id="lbBody"></div>
+  <button class="ss" id="ls">Slideshow</button>
+</div>
+
+<audio id="song" loop preload="auto"></audio>
+<button id="music" aria-label="Toggle music">♪</button>
+
+<script>
+/* =====================================================
+   EDIT HERE. PHOTOS: drop them in a "photos" folder named
+   1.jpg, 2.jpg, 3.jpg ... (jpg, jpeg, png or webp).
+   The collage finds them all by itself, no code needed.
+   FASTEST WAY: run prepare_photos.py (see that file). It resizes
+   the photos, skips anything named "wedding", and writes photos.json.
+   Wedding photos are always filtered out, even by name.
+   BIRTHDAYS: photos/birthdays/2018/1.jpg, 2.jpg ... then
+   photos/birthdays/2019/1.jpg ... up to the current year.
+   ===================================================== */
+const C = {
+  name: "Mommy Barbie",
+  from: "Christian John",
+  heroSub: "I made you something.",
+  song: "music.mp3",
+  collageTitle: "Our Moments",
+  collageSub: "Every picture, every memory, all of it you.",
+  letter: [
+    "Happy birthday. I wanted to give you something that isn't bought, something made just for you, because you deserve more than a card.",
+    "Thank you for the way you love me, and for the way you love Zoe. Every day you make our home warm, and I notice it, even when I forget to say so.",
+    "Looking back at all these photos, every year, every birthday, I see us growing together. I can't wait for all the pictures we haven't taken yet."
+  ],
+  closing: "Forever yours,",
+  endSub: "Happy Birthday. Here's to us."
+};
+
+const $ = id => document.getElementById(id);
+$('forName').textContent = 'For ' + C.name;
+$('heroName').textContent = C.name;
+$('heroSub').textContent = C.heroSub;
+$('cTitle').textContent = C.collageTitle;
+$('cSub').textContent = C.collageSub;
+$('dear').textContent = 'My dearest ' + C.name + ',';
+$('letterBody').innerHTML = C.letter.map(() => '<p class="rv"></p>').join('');
+[...$('letterBody').children].forEach((el, i) => el.textContent = C.letter[i]);
+$('sign').innerHTML = C.closing + '<br>' + C.from;
+$('endName').textContent = C.name + ' ♥';
+$('endSub').textContent = C.endSub;
+document.title = 'For ' + C.name + ' ♥';
+
+/* petals */
+for (let i = 0; i < 16; i++) {
+  const p = document.createElement('i');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+  p.style.animationDuration = (9 + Math.random() * 9) + 's';
+  p.style.animationDelay = (-Math.random() * 15) + 's';
+  $('petals').appendChild(p);
+}
+
+/* intro + music */
+const song = $('song'), mus = $('music');
+let hasSong = false;
+exists(C.song).then(ok => { hasSong = ok; if (ok) song.src = C.song; });
+$('env').addEventListener('click', () => {
+  $('env').classList.add('open');
+  if (hasSong) song.play().then(() => { mus.textContent = '❚❚'; }).catch(() => {});
+  setTimeout(() => {
+    $('intro').classList.add('gone');
+    document.body.classList.remove('locked');
+    if (hasSong) mus.style.display = 'block';
+  }, 1700);
+}, { once: true });
+$('env').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('env').click(); } });
+mus.addEventListener('click', () => {
+  if (song.paused) { song.play().catch(() => {}); mus.textContent = '❚❚'; }
+  else { song.pause(); mus.textContent = '♪'; }
+});
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+const watch = () => document.querySelectorAll('.rv:not(.in),.tile:not(.in)').forEach(el => io.observe(el));
+
+/* ---------- photo discovery ---------- */
+const EXT = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'PNG'];
+const imgExists = src => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = src; });
+/* HEAD request: checks a file exists without downloading the whole photo */
+const exists = async src => {
+  try { const r = await fetch(src, { method: 'HEAD' }); const t = r.headers.get('content-type') || ''; return r.ok && !t.startsWith('text/html'); }
+  catch (e) { return /\.(mp3|m4a|ogg|wav)$/i.test(src) ? false : imgExists(src); }
+};
+const norm = p => typeof p === 'string' ? { src: p } : p;
+const notWedding = p => !/wedding/i.test(p.src);
+async function findPhotos(dir = 'photos') {
+  const found = []; let miss = 0;
+  for (let n = 1; n <= 300 && miss < 3; n++) {
+    let hit = null;
+    for (const e of EXT) { if (await exists(`${dir}/${n}.${e}`)) { hit = `${dir}/${n}.${e}`; break; } }
+    if (hit) { found.push({ src: hit }); miss = 0; } else miss++;
+  }
+  return found;
+}
+/* photos.json (made by prepare_photos.py) = one request, thumbnails, exact sizes */
+async function loadManifest() {
+  try {
+    const r = await fetch('photos.json', { cache: 'no-cache' });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j && Array.isArray(j.photos) ? j : null;
+  } catch (e) { return null; }
+}
+let manifest = null;
+
+/* ---------- collage ---------- */
+let photos = [], placeholder = false;
+const shape = i => (i % 9 === 0 ? 'big' : i % 5 === 2 ? 'tall' : i % 4 === 1 ? 'wide' : '');
+
+function burst(x, y) {
+  for (let k = 0; k < 6; k++) {
+    const h = document.createElement('span');
+    h.className = 'fx'; h.textContent = '♥'; h.style.left = x + 'px'; h.style.top = y + 'px';
+    document.body.appendChild(h);
+    h.animate([{ transform: 'translate(0,0) scale(.6)', opacity: 1 },
+      { transform: `translate(${Math.random() * 120 - 60}px,${-60 - Math.random() * 80}px) scale(1.3)`, opacity: 0 }],
+      { duration: 900, easing: 'ease-out' }).onfinish = () => h.remove();
+  }
+}
+const aspectClass = (w, h, i) => { const r = w / h; return r < 0.85 ? 'tall' : r > 1.4 ? 'wide' : (i % 7 === 0 ? 'big' : ''); };
+function buildGrid(g, arr) {
+  g.innerHTML = '';
+  arr.forEach((p, i) => {
+    const t = document.createElement('div');
+    t.className = 'tile ' + (placeholder ? shape(i) : (p.w && p.h ? aspectClass(p.w, p.h, i) : ''));
+    t.style.transitionDelay = (i % 6) * 60 + 'ms';
+    /* drop the stagger delay once revealed so hover feels instant */
+    t.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') t.style.transitionDelay = '0ms'; });
+    if (placeholder) t.innerHTML = '<div class="heart">♥</div>';
+    else {
+      const im = new Image();
+      im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = p.thumb || p.src;
+      /* no sizes in photos.json? shape the tile from the real photo once it loads */
+      if (!(p.w && p.h)) im.onload = () => { t.className = 'tile ' + aspectClass(im.naturalWidth, im.naturalHeight, i) + (t.classList.contains('in') ? ' in' : ''); };
+      t.appendChild(im);
+    }
+    t.addEventListener('click', e => { burst(e.clientX, e.clientY); openLb(i, arr); });
+    g.appendChild(t);
+  });
+  watch();
+}
+const render = () => buildGrid($('grid'), photos);
+function shuffle() {
+  for (let i = photos.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [photos[i], photos[j]] = [photos[j], photos[i]]; }
+  document.querySelectorAll('.tile').forEach(t => t.style.opacity = 0);
+  setTimeout(render, 350);
+}
+$('shuf').addEventListener('click', shuffle);
+$('surp').addEventListener('click', () => openLb(Math.random() * photos.length | 0, photos));
+
+/* ---------- lightbox ---------- */
+let cur = 0, timer = null, list = [];
+const show = () => {
+  const b = $('lbBody');
+  b.innerHTML = placeholder ? '<div class="ph serif">Your photo goes here ♥</div>' : '<img alt="" src="' + list[cur].src + '">';
+  $('ct').textContent = (cur + 1) + ' / ' + list.length;
+  if (!placeholder && list.length > 1) [1, -1].forEach(d => { new Image().src = list[(cur + d + list.length) % list.length].src; });
+};
+const go = d => { cur = (cur + d + list.length) % list.length; show(); };
+function openLb(i, arr) { list = arr || photos; cur = i; show(); $('lb').classList.add('on'); document.body.classList.add('locked'); }
+function closeLb() { $('lb').classList.remove('on'); document.body.classList.remove('locked'); stop(); }
+function stop() { clearInterval(timer); timer = null; $('ls').textContent = 'Slideshow'; $('play').textContent = 'Slideshow'; }
+function toggleShow(arr) {
+  if (timer) return stop();
+  if (!$('lb').classList.contains('on')) openLb(0, arr);
+  timer = setInterval(() => go(1), 3500);
+  $('ls').textContent = 'Pause'; $('play').textContent = 'Pause';
+}
+$('lx').onclick = closeLb; $('lp').onclick = () => go(-1); $('ln').onclick = () => go(1);
+$('ls').onclick = () => toggleShow();
+$('play').addEventListener('click', () => toggleShow());
+$('lbBody').addEventListener('dblclick', e => burst(e.clientX, e.clientY));
+$('lb').addEventListener('click', e => { if (e.target.id === 'lb' || e.target.id === 'lbBody') closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!$('lb').classList.contains('on')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') go(-1);
+  if (e.key === 'ArrowRight') go(1);
+});
+let sx = 0;
+$('lb').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+$('lb').addEventListener('touchend', e => {
+  const d = e.changedTouches[0].clientX - sx;
+  if (Math.abs(d) > 50) go(d < 0 ? 1 : -1);
+});
+
+/* ---------- start ---------- */
+async function loadBdays() {
+  const y1 = new Date().getFullYear(), yrs = [];
+  for (let y = 2018; y <= y1; y++) yrs.push(y);
+  const res = await Promise.all(yrs.map(async y => [y, placeholder ? Array.from({ length: 5 }, (_, i) => ({ src: 'b' + i })) : (manifest ? ((manifest.birthdays && manifest.birthdays[y]) || []).map(norm).filter(notWedding) : (await findPhotos('photos/birthdays/' + y)).filter(notWedding))]));
+  const data = res.filter(r => r[1].length);
+  if (!data.length) return;
+  $('bday').style.display = '';
+  const all = data.flatMap(r => r[1]);
+  const pick = (y, arr, btn) => {
+    document.querySelectorAll('#years .btn').forEach(b => b.classList.toggle('active', b === btn));
+    $('ycount').textContent = y + ' · ' + arr.length + (arr.length === 1 ? ' photo' : ' photos');
+    buildGrid($('bgrid'), arr);
+  };
+  data.forEach(([y, arr], i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = y;
+    b.onclick = () => pick(y, arr, b);
+    $('years').appendChild(b);
+    if (i === 0) pick(y, arr, b);
+  });
+  $('bplay').onclick = () => toggleShow(all);
+  watch();
+}
+loadManifest().then(async m => {
+  manifest = m;
+  const l = (m ? m.photos.map(norm) : await findPhotos()).filter(notWedding);
+  if (l.length) photos = l;
+  else { placeholder = true; photos = Array.from({ length: 14 }, (_, i) => ({ src: 'x' + i })); }
+  render();
+  loadBdays();
+});
+watch();
+</script>
+</body>
+</html>

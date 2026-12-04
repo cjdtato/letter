@@ -1,0 +1,4 @@
+# originals stay on your computer; only the optimized photos in public/photos are deployed
+raw/*
+!raw/README.txt
+.DS_Store
