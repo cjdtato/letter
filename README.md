@@ -5,7 +5,7 @@ Static site, ready for Netlify. No build step.
 ```
 public/            <- this is what Netlify publishes
   index.html       the whole site (edit the C = {...} block near the bottom)
-  music.mp3        slow piano "Happy Birthday" (made by tools/make_piano.py); swap in your own song any time
+  happy-birthday-v2.mp3        slow piano "Happy Birthday" (made by tools/make_piano.py); swap in your own song any time
   photos/          optimized photos + thumbnails (generated)
   photos.json      photo list (generated)
 tools/prepare_photos.py
@@ -38,5 +38,5 @@ since Netlify does not run it.
 
 ## 3. Make it yours
 - Letter, names and captions: edit the `C = {...}` block near the bottom of `public/index.html`. The letter there is a draft, so rewrite it in your own words.
-- Song: drop `music.mp3` into `public/`. The ♪ button appears after the envelope opens; if the file fails to load it hides itself.
+- Song: `public/happy-birthday-v2.mp3` plays automatically on the first tap (opening the envelope) and loops forever. There is no music button.
 - The page is set to `noindex`, so search engines won't list it. Share the link only with her.

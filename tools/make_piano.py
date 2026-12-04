@@ -1,6 +1,6 @@
 """Synthesizes a slow, tender solo-piano "Happy Birthday" (public-domain
-tune, 3/4 waltz feel) and writes public/music.mp3.  Needs numpy, scipy, ffmpeg.
-Usage: python tools/make_piano.py public/music.mp3"""
+tune, 3/4 waltz feel) and writes public/happy-birthday-v2.mp3.  Needs numpy, scipy, ffmpeg.
+Usage: python tools/make_piano.py public/happy-birthday-v2.mp3"""
 import sys, subprocess, numpy as np
 from scipy.signal import fftconvolve, butter, lfilter
 from scipy.io import wavfile

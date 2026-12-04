@@ -15,7 +15,7 @@
     Referrer-Policy = "no-referrer"
 
 [[headers]]
-  for = "/music.mp3"
+  for = "/happy-birthday-v2.mp3"
   [headers.values]
     Cache-Control = "no-cache"
 
