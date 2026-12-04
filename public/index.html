@@ -99,7 +99,7 @@ body.locked{overflow:hidden;height:100svh}
 
 .rv{opacity:0;transform:translateY(36px);transition:opacity 1.2s ease,transform 1.2s ease}
 .rv.in{opacity:1;transform:none}
-#music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,250,244,.9);color:var(--rose);font-size:1.1rem;cursor:pointer;z-index:20;display:none}
+#music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));min-width:44px;height:44px;padding:0 1rem;border-radius:22px;border:1px solid var(--gold);background:rgba(255,250,244,.95);color:var(--rose);font:inherit;font-size:1rem;cursor:pointer;z-index:80;display:flex;align-items:center;gap:.4rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .btn:focus-visible,#lb button:focus-visible,.env:focus-visible,#music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(min-width:900px){#lb img{max-width:92vw;max-height:calc(100vh - 8rem)}#lb button{font-size:3rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
@@ -157,7 +157,7 @@ body.locked{overflow:hidden;height:100svh}
 </div>
 
 <audio id="song" loop preload="auto"></audio>
-<button id="music" aria-label="Toggle music">♪</button>
+<button id="music" aria-label="Toggle music">♪ Happy Birthday</button>
 
 <script>
 /* =====================================================
@@ -210,26 +210,25 @@ for (let i = 0; i < 16; i++) {
 /* intro + music */
 const song = $('song'), mus = $('music');
 /* set the source right away (no HEAD pre-check, which could fail and hide the button) */
-let hasSong = true;
+const LBL_PLAY = '♪ Happy Birthday', LBL_PAUSE = '❚❚ Pause';
 song.src = C.song;
-song.addEventListener('error', () => { hasSong = false; mus.style.display = 'none'; });
-song.addEventListener('play', () => { mus.textContent = '❚❚'; });
-song.addEventListener('pause', () => { mus.textContent = '♪'; });
+song.addEventListener('error', () => { mus.style.display = 'none'; });
+song.addEventListener('play', () => { mus.textContent = LBL_PAUSE; });
+song.addEventListener('pause', () => { mus.textContent = LBL_PLAY; });
 $('env').addEventListener('click', () => {
   $('env').classList.add('open');
   song.volume = 0;
-  song.play().then(() => fadeIn()).catch(() => { song.volume = 0.55; });
+  song.play().then(() => fadeIn()).catch(() => { song.volume = 0.55; mus.textContent = '♪ Tap to play music'; });
   setTimeout(() => {
     $('intro').classList.add('gone');
     document.body.classList.remove('locked');
-    if (hasSong) mus.style.display = 'block';
   }, 1700);
 }, { once: true });
 $('env').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('env').click(); } });
 /* soft fade-in so the piano rises gently under the letter */
 function fadeIn(to = 0.55, ms = 3500) {
   song.volume = 0; const t0 = performance.now();
-  const step = now => { const k = Math.min(1, (now - t0) / ms); song.volume = to * k; if (k < 1) requestAnimationFrame(step); };
+  const step = now => { const k = Math.max(0, Math.min(1, (now - t0) / ms)); song.volume = to * k; if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
 mus.addEventListener('click', () => {
