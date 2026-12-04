@@ -143,7 +143,7 @@ body.locked{overflow:hidden;height:100svh}
 <section class="finale">
   <h2 class="serif rv">I love you,<br><em id="endName"></em></h2>
   <p class="serif rv" id="endSub"></p>
-  <button class="btn rv" onclick="scrollTo({top:0})">Read it again</button>
+  <button class="btn rv" id="toTop" type="button">Back to top ↑</button>
 </section>
 
 <!-- LIGHTBOX -->
@@ -188,7 +188,7 @@ $('forName').textContent = 'For ' + C.name;
 $('heroName').textContent = C.name;
 $('heroSub').textContent = C.heroSub;
 $('cTitle').textContent = C.collageTitle;
-$('dear').textContent = 'Hi ' + C.name + ',';
+$('dear').textContent = 'My dearest ' + C.name + ',';
 $('letterBody').innerHTML = C.letter.map(() => '<p class="rv"></p>').join('');
 [...$('letterBody').children].forEach((el, i) => el.textContent = C.letter[i]);
 $('sign').innerHTML = C.closing + '<br>' + C.from;
@@ -229,6 +229,13 @@ function fadeIn(to = 0.55, ms = 3500) {
 mus.addEventListener('click', () => {
   if (song.paused) { song.play().catch(() => {}); mus.textContent = '❚❚'; fadeIn(0.55, 1200); }
   else { song.pause(); mus.textContent = '♪'; }
+});
+
+/* back to top */
+$('toTop').addEventListener('click', () => {
+  try { window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  /* fallback for browsers that ignore smooth scrolling */
+  setTimeout(() => { if (window.scrollY > 5) { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } }, 1200);
 });
 
 /* reveal */

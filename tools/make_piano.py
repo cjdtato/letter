@@ -1,12 +1,12 @@
-"""Synthesizes a soft solo-piano loop (public-domain Canon-in-D chord
-progression) and writes public/music.mp3.  Needs numpy, scipy, ffmpeg.
+"""Synthesizes a slow, tender solo-piano "Happy Birthday" (public-domain
+tune, 3/4 waltz feel) and writes public/music.mp3.  Needs numpy, scipy, ffmpeg.
 Usage: python tools/make_piano.py public/music.mp3"""
 import sys, subprocess, numpy as np
 from scipy.signal import fftconvolve, butter, lfilter
 from scipy.io import wavfile
 
 SR = 44100
-BPM = 60                    # slow and tender
+BPM = 54                    # slow and tender
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 rng = np.random.default_rng(7)
@@ -45,45 +45,58 @@ def piano(m, dur, vel):
     out = lfilter(b, a_, out)
     return out * vel / 3.0
 
-CH = [  # (bass, chord tones for arpeggio low->high, melody note)
- ('D2','D3', ['A3','D4','F#4','A4'],'F#5'),
- ('A1','A2', ['A3','C#4','E4','A4'],'E5'),
- ('B1','B2', ['B3','D4','F#4','B4'],'D5'),
- ('F#1','F#2',['A3','C#4','F#4','A4'],'C#5'),
- ('G1','G2', ['B3','D4','G4','B4'],'B4'),
- ('D2','D3', ['A3','D4','F#4','A4'],'A4'),
- ('G1','G2', ['B3','D4','G4','B4'],'B4'),
- ('A1','A2', ['A3','C#4','E4','A4'],'C#5'),
+
+C  = dict(bass=['C2','C3'], tones=['E3','G3','C4'])
+G7 = dict(bass=['G1','G2'], tones=['F3','B3','D4'])
+F  = dict(bass=['F1','F2'], tones=['A3','C4','F4'])
+# Happy Birthday, in 3/4. Each line = 1 pickup beat + 2 bars (7 beats).
+# notes: (name, start_beat_in_line, length_in_beats)
+LINES = [
+ dict(mel=[('G4',0,.75),('G4',.75,.25),('A4',1,1),('G4',2,1),('C5',3,1),('B4',4,3)], bars=[C,G7]),
+ dict(mel=[('G4',0,.75),('G4',.75,.25),('A4',1,1),('G4',2,1),('D5',3,1),('C5',4,3)], bars=[G7,C]),
+ dict(mel=[('G4',0,.75),('G4',.75,.25),('G5',1,1),('E5',2,1),('C5',3,1),('B4',4,2),('A4',6,1)], bars=[C,G7]),
+ dict(mel=[('F5',0,.75),('F5',.75,.25),('E5',1,1),('C5',2,1),('D5',3,1),('C5',4,3)], bars=[C,C], pick=F),
 ]
-CYCLES = 2
-L = int(len(CH) * 2 * BAR * CYCLES * SR)
+PASS = 32                       # 28 beats of tune + a breath
+PASSES = 3
+TOTAL = PASS * PASSES
+L = int(TOTAL * BEAT * SR)
 buf = np.zeros((L + 6 * SR, 2))
 
 def put(m, start, dur, vel, pan=0.5):
     s = piano(m, dur, vel)
-    i = int((start + rng.normal(0, 0.008)) * SR)
-    i = max(i, 0)
+    i = max(int((start + rng.normal(0, 0.007)) * SR), 0)
     e = min(len(buf), i + len(s)); s = s[:e - i]
     buf[i:e, 0] += s * (1 - pan); buf[i:e, 1] += s * pan
 
-pat = [0, 1, 2, 3, 2, 1, 2, 1]       # eighth-note arpeggio shape
-for cyc in range(CYCLES):
-    for ci, (b1, b2, tones, mel) in enumerate(CH):
-        t0 = (cyc * len(CH) + ci) * 2 * BAR
-        for bar in range(2):
-            tb = t0 + bar * BAR
-            put(midi(b1), tb, BAR * 1.0, 0.85, 0.35)
-            put(midi(b2), tb + 2 * BEAT, BAR * .5, 0.5, 0.4)
-            for j, p in enumerate(pat):
-                v = (0.42 if j % 2 == 0 else 0.3) * (0.9 + 0.2 * rng.random())
-                m = midi(tones[p])
-                put(m, tb + j * BEAT / 2, BEAT * 1.6, v, 0.35 + 0.3 * (p / 3))
-            if cyc == 1:             # second time round, the melody sings on top
-                put(midi(mel), tb, BAR * (0.95 if bar == 0 else .9), 0.62, 0.6)
-                if bar == 1: put(midi(mel) + (0), tb + 2 * BEAT, 2 * BEAT, 0.5, 0.6)
-# final cycle melody on cycle 0 is just a soft top note once per chord
-for ci, (_, _, _, mel) in enumerate(CH):
-    put(midi(mel), ci * 2 * BAR, BAR * 1.9, 0.4, 0.62)
+def T(gb):                      # beat -> seconds, easing slower toward the very end
+    return (gb + 0.035 * max(0, gb - (TOTAL - 12)) ** 2 * 0.25) * BEAT
+
+for p in range(PASSES):
+    for li, ln in enumerate(LINES):
+        lb = p * PASS + li * 7                     # global beat of this line's pickup
+        if 'pick' in ln:                           # soft F chord under the last line's pickup
+            put(midi(ln['pick']['bass'][1]), T(lb), 1.6 * BEAT, 0.35, 0.35)
+        for name, st, ln_ in ln['mel']:
+            m = midi(name); gb = lb + st
+            v = 0.62 + (0.06 if p > 0 else 0) + (0.05 if st == 1 else 0) * (1 if ln_ >= 1 else 0)
+            v *= (0.55 if ln_ < 1 else 1.0) if st in (0, .75) else 1.0
+            put(m, T(gb), ln_ * BEAT * 1.12, min(v, .82), 0.6)
+            if p >= 1 and ln_ >= 1:                # second round: melody doubled an octave down, warm
+                put(m - 12, T(gb), ln_ * BEAT * 1.1, 0.30, 0.45)
+        for bi, ch in enumerate(ln['bars']):
+            mb = lb + 1 + bi * 3                    # downbeat of the bar
+            put(midi(ch['bass'][0]), T(mb), 3 * BEAT, 0.8, 0.35)
+            put(midi(ch['bass'][1]), T(mb), 3 * BEAT, 0.5, 0.4)
+            for beat in (1, 2):                     # waltz "um-pa-pa", gently rolled
+                for k, n in enumerate(ch['tones']):
+                    put(midi(n), T(mb + beat) + k * 0.035, BEAT * 1.2, 0.26 + 0.05 * (p > 0), 0.4 + 0.1 * k)
+            if p == 2:                              # last round: a little shimmer on top
+                put(midi(ch['tones'][2]) + 12, T(mb + 1.5), BEAT, 0.18, 0.7)
+# closing chord, spread slowly
+end = (PASSES - 1) * PASS + 28
+for k, n in enumerate(['C2','C3','G3','C4','E4','G4','C5']):
+    put(midi(n), T(end) + k * 0.09, 6 * BEAT, 0.5 if k else 0.7, 0.3 + 0.07 * k)
 
 # reverb (synthetic hall)
 n = int(2.6 * SR); tt = np.arange(n) / SR
