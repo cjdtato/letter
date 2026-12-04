@@ -16,9 +16,7 @@ netlify.toml
 ## 1. Add photos
 Put originals in `raw/`:
 ```
-raw/*.jpg                    main collage
-raw/birthdays/2018/*.jpg     birthday photos by year
-raw/birthdays/2019/*.jpg
+raw/*.jpg                    the collage
 ```
 Then run (needs `pip install pillow`):
 ```

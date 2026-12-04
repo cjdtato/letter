@@ -73,9 +73,6 @@ body.locked{overflow:hidden;height:100svh}
 .tile:hover::after{opacity:1}
 .hint{margin-top:1.2rem;font-size:.8rem;color:var(--muted);letter-spacing:.08em}
 
-.years{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.4rem}
-.btn.active{background:var(--rose);color:#fff;border-color:var(--rose)}
-.ycount{font-size:.8rem;color:var(--muted);letter-spacing:.1em;margin-bottom:1rem}
 .fx{position:fixed;z-index:70;pointer-events:none;color:var(--rose);font-size:1.4rem}
 /* LIGHTBOX */
 #lb{position:fixed;inset:0;z-index:60;background:rgba(40,12,20,.94);display:none;align-items:center;justify-content:center;touch-action:pan-y}
@@ -145,15 +142,6 @@ body.locked{overflow:hidden;height:100svh}
   <p class="hint">Tap any photo to open it. Swipe or use the arrow keys inside.</p>
 </section>
 
-<section class="collage-wrap" id="bday" style="display:none">
-  <h2 class="serif rv">Every Birthday</h2>
-  <p class="sub serif rv">From 2018 until today.</p>
-  <div class="tools rv"><button class="btn" id="bplay">Birthday slideshow</button></div>
-  <div class="years" id="years"></div>
-  <div class="ycount" id="ycount"></div>
-  <div class="grid" id="bgrid"></div>
-</section>
-
 <section class="letter rv">
   <h3 class="serif" id="dear"></h3>
   <div id="letterBody"></div>
@@ -187,8 +175,6 @@ body.locked{overflow:hidden;height:100svh}
    FASTEST WAY: run prepare_photos.py (see that file). It resizes
    the photos, skips anything named "wedding", and writes photos.json.
    Wedding photos are always filtered out, even by name.
-   BIRTHDAYS: photos/birthdays/2018/1.jpg, 2.jpg ... then
-   photos/birthdays/2019/1.jpg ... up to the current year.
    ===================================================== */
 const C = {
   name: "Mommy Barbie",
@@ -200,7 +186,7 @@ const C = {
   letter: [
     "Happy birthday. I wanted to give you something that isn't bought, something made just for you, because you deserve more than a card.",
     "Thank you for the way you love me, and for the way you love Zoe. Every day you make our home warm, and I notice it, even when I forget to say so.",
-    "Looking back at all these photos, every year, every birthday, I see us growing together. I can't wait for all the pictures we haven't taken yet."
+    "Looking back at all these photos, every year, I see us growing together. I can't wait for all the pictures we haven't taken yet."
   ],
   closing: "Forever yours,",
   endSub: "Happy Birthday. Here's to us."
@@ -234,7 +220,6 @@ for (let i = 0; i < 16; i++) {
 /* intro + music */
 const song = $('song'), mus = $('music');
 let hasSong = false;
-exists(C.song).then(ok => { hasSong = ok; if (ok) song.src = C.song; });
 $('env').addEventListener('click', () => {
   $('env').classList.add('open');
   if (hasSong) song.play().then(() => { mus.textContent = '❚❚'; }).catch(() => {});
@@ -285,6 +270,7 @@ async function loadManifest() {
   } catch (e) { return null; }
 }
 let manifest = null;
+exists(C.song).then(ok => { hasSong = ok; if (ok) song.src = C.song; });
 
 /* ---------- collage ---------- */
 let photos = [], placeholder = false;
@@ -368,36 +354,12 @@ $('lb').addEventListener('touchend', e => {
 });
 
 /* ---------- start ---------- */
-async function loadBdays() {
-  const y1 = new Date().getFullYear(), yrs = [];
-  for (let y = 2018; y <= y1; y++) yrs.push(y);
-  const res = await Promise.all(yrs.map(async y => [y, placeholder ? Array.from({ length: 5 }, (_, i) => ({ src: 'b' + i })) : (manifest ? ((manifest.birthdays && manifest.birthdays[y]) || []).map(norm).filter(notWedding) : (await findPhotos('photos/birthdays/' + y)).filter(notWedding))]));
-  const data = res.filter(r => r[1].length);
-  if (!data.length) return;
-  $('bday').style.display = '';
-  const all = data.flatMap(r => r[1]);
-  const pick = (y, arr, btn) => {
-    document.querySelectorAll('#years .btn').forEach(b => b.classList.toggle('active', b === btn));
-    $('ycount').textContent = y + ' · ' + arr.length + (arr.length === 1 ? ' photo' : ' photos');
-    buildGrid($('bgrid'), arr);
-  };
-  data.forEach(([y, arr], i) => {
-    const b = document.createElement('button');
-    b.className = 'btn'; b.textContent = y;
-    b.onclick = () => pick(y, arr, b);
-    $('years').appendChild(b);
-    if (i === 0) pick(y, arr, b);
-  });
-  $('bplay').onclick = () => toggleShow(all);
-  watch();
-}
 loadManifest().then(async m => {
   manifest = m;
   const l = (m ? m.photos.map(norm) : await findPhotos()).filter(notWedding);
   if (l.length) photos = l;
   else { placeholder = true; photos = Array.from({ length: 14 }, (_, i) => ({ src: 'x' + i })); }
   render();
-  loadBdays();
 });
 watch();
 </script>

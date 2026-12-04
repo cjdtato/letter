@@ -7,8 +7,6 @@ Needs:   pip install pillow
 
 RAW_FOLDER layout (your original photos, any file names):
     RAW_FOLDER/*.jpg                 -> the main collage
-    RAW_FOLDER/birthdays/2018/*.jpg  -> birthday photos by year
-    RAW_FOLDER/birthdays/2019/...
 
 Anything with "wedding" in its file or folder name is skipped.
 Originals are never touched. Output goes to SITE_FOLDER/photos and
@@ -39,18 +37,11 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     raw, SITE = Path(sys.argv[1]), Path(sys.argv[2])
-    manifest = {'photos': [], 'birthdays': {}}
+    manifest = {'photos': []}
     for n, p in enumerate(images(raw), 1):
         manifest['photos'].append(process(p, SITE / 'photos', f'{n:03d}'))
-    bd = raw / 'birthdays'
-    if bd.is_dir():
-        for yd in sorted(d for d in bd.iterdir() if d.is_dir() and d.name.isdigit() and 'wedding' not in d.name.lower()):
-            manifest['birthdays'][yd.name] = [
-                process(p, SITE / 'photos' / 'birthdays' / yd.name, f'{n:03d}')
-                for n, p in enumerate(images(yd), 1)]
     (SITE / 'photos.json').write_text(json.dumps(manifest, indent=1))
-    print(f"{len(manifest['photos'])} collage photos, "
-          f"{sum(len(v) for v in manifest['birthdays'].values())} birthday photos -> {SITE}/photos.json")
+    print(f"{len(manifest['photos'])} photos -> {SITE}/photos.json")
 
 if __name__ == '__main__':
     main()
