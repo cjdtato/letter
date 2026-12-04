@@ -188,7 +188,7 @@ $('forName').textContent = 'For ' + C.name;
 $('heroName').textContent = C.name;
 $('heroSub').textContent = C.heroSub;
 $('cTitle').textContent = C.collageTitle;
-$('dear').textContent = 'Hi' + C.name + ',';
+$('dear').textContent = 'Hi ' + C.name + ',';
 $('letterBody').innerHTML = C.letter.map(() => '<p class="rv"></p>').join('');
 [...$('letterBody').children].forEach((el, i) => el.textContent = C.letter[i]);
 $('sign').innerHTML = C.closing + '<br>' + C.from;
@@ -212,7 +212,7 @@ const song = $('song'), mus = $('music');
 let hasSong = false;
 $('env').addEventListener('click', () => {
   $('env').classList.add('open');
-  if (hasSong) song.play().then(() => { mus.textContent = '❚❚'; }).catch(() => {});
+  if (hasSong) song.play().then(() => { mus.textContent = '❚❚'; fadeIn(); }).catch(() => {});
   setTimeout(() => {
     $('intro').classList.add('gone');
     document.body.classList.remove('locked');
@@ -220,8 +220,14 @@ $('env').addEventListener('click', () => {
   }, 1700);
 }, { once: true });
 $('env').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('env').click(); } });
+/* soft fade-in so the piano rises gently under the letter */
+function fadeIn(to = 0.55, ms = 3500) {
+  song.volume = 0; const t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / ms); song.volume = to * k; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
 mus.addEventListener('click', () => {
-  if (song.paused) { song.play().catch(() => {}); mus.textContent = '❚❚'; }
+  if (song.paused) { song.play().catch(() => {}); mus.textContent = '❚❚'; fadeIn(0.55, 1200); }
   else { song.pause(); mus.textContent = '♪'; }
 });
 

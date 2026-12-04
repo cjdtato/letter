@@ -5,7 +5,7 @@ Static site, ready for Netlify. No build step.
 ```
 public/            <- this is what Netlify publishes
   index.html       the whole site (edit the C = {...} block near the bottom)
-  music.mp3        add your song here (optional)
+  music.mp3        soft piano loop (made by tools/make_piano.py); swap in your own song any time
   photos/          optimized photos + thumbnails (generated)
   photos.json      photo list (generated)
 tools/prepare_photos.py
